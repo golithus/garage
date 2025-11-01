@@ -228,6 +228,16 @@ affinity: {}
 
 environment: {}
 
+# -- Enable host network mode to bypass Kubernetes CNI
+# When enabled, pods use the host's network namespace
+# Requires deployment.kind: DaemonSet (one pod per node)
+hostNetwork: false
+
+# -- DNS policy for pods. Should be "ClusterFirstWithHostNet" when hostNetwork is true
+# Valid options: Default, ClusterFirst, ClusterFirstWithHostNet, None
+# If not set, defaults to "ClusterFirstWithHostNet" when hostNetwork is true
+dnsPolicy: ""
+
 extraVolumes: {}
 
 extraVolumeMounts: {}

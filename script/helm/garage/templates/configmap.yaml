@@ -27,6 +27,11 @@ data:
     rpc_bind_addr = "{{ .Values.garage.rpcBindAddr }}"
     # rpc_secret will be populated by the init container from a k8s secret object
     rpc_secret = "__RPC_SECRET_REPLACE__"
+    {{- if .Values.hostNetwork }}
+    {{- $rpcPort := regexFind ":[0-9]+$" .Values.garage.rpcBindAddr | trimPrefix ":" | default "3901" }}
+    # rpc_public_addr will be populated by the init container using the host IP
+    rpc_public_addr = "__HOST_IP__:{{ $rpcPort }}"
+    {{- end }}
 
     bootstrap_peers = {{ .Values.garage.bootstrapPeers }}
 
